@@ -1,0 +1,19 @@
+{
+    "accuracy": 87.45,
+    "features": {
+        "disaster_type": 0.030800288374802094,
+        "people": 0.15005783093384956,
+        "children": 0.05396202356386451,
+        "elderly": 0.04969870241293229,
+        "injured": 0.11656685411150033,
+        "missing_people": 0.12283111129373717,
+        "houses_damaged": 0.10217683215444368,
+        "food_days": 0.05120442895009434,
+        "water_days": 0.05884300381259676,
+        "hospital_distance": 0.06672267162694344,
+        "relief_distance": 0.07000976890750576,
+        "road_access": 0.0564132456566793,
+        "power_failure": 0.006689134484542816,
+        "weather_severity": 0.06402410371650796
+    }
+}

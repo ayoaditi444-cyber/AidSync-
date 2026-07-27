@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AidSync Dashboard</title>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+
+<div class="hero">
+
+<h1>
+🚨 AidSync Command Center
+</h1>
+
+<p>
+Real-Time Emergency Intelligence Dashboard
+</p>
+
+</div>
+
+
+
+
+
+
+
+<div class="grid">
+
+
+
+<div class="dashboard-card">
+
+<h3>
+Total Cases
+</h3>
+
+<h1>
+{{ stats.total }}
+</h1>
+
+</div>
+
+
+
+
+
+<div class="dashboard-card">
+
+<h3>
+🔴 Critical
+</h3>
+
+<h1>
+{{ stats.critical }}
+</h1>
+
+</div>
+
+
+
+
+
+
+<div class="dashboard-card">
+
+<h3>
+🟠 High
+</h3>
+
+<h1>
+{{ stats.high }}
+</h1>
+
+</div>
+
+
+
+
+
+
+<div class="dashboard-card">
+
+<h3>
+🤖 Avg Confidence
+</h3>
+
+<h1>
+{{ confidence }}%
+</h1>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="card" style="margin-top:30px;">
+
+
+<h2>
+📊 Priority Distribution
+</h2>
+
+
+<canvas id="priorityChart"></canvas>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="card" style="margin-top:30px;">
+
+
+<h2>
+🌍 Disaster Types
+</h2>
+
+
+<canvas id="disasterChart"></canvas>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card" style="margin-top:30px;">
+
+
+<h2>
+🚨 Recent Emergency Analyses
+</h2>
+
+
+
+<table style="width:100%; text-align:center;">
+
+
+<tr>
+
+<th>Date</th>
+
+<th>Disaster</th>
+
+<th>People</th>
+
+<th>Priority</th>
+
+<th>Confidence</th>
+
+</tr>
+
+
+
+
+{% for case in recent %}
+
+
+<tr>
+
+<td>
+{{ case[0] }}
+</td>
+
+
+<td>
+{{ case[1] }}
+</td>
+
+
+<td>
+{{ case[2] }}
+</td>
+
+
+<td>
+{{ case[3] }}
+</td>
+
+
+<td>
+{{ case[4] }}%
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<a href="/" class="back-btn">
+
+⬅ New Analysis
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<script id="priority-data" type="application/json">
+{
+  "labels": ["Critical", "High", "Medium", "Low"],
+  "data": [{{ stats.critical }}, {{ stats.high }}, {{ stats.medium }}, {{ stats.low }}]
+}
+</script>
+
+<script>
+(function() {
+  var priorityData = JSON.parse(document.getElementById('priority-data').textContent);
+
+  new Chart(document.getElementById('priorityChart'), {
+    type: 'doughnut',
+    data: {
+      labels: priorityData.labels,
+      datasets: [{ data: priorityData.data }]
+    }
+  });
+})();
+</script>
+
+
+
+
+
+
+
+new Chart(
+
+document.getElementById("disasterChart"),
+
+<script id="disaster-data" type="application/json">
+{
+  "labels": [
+    {% for item in disasters %}
+      "{{ item[0] }}"{% if not loop.last %}, {% endif %}
+    {% endfor %}
+  ],
+  "data": [
+    {% for item in disasters %}
+      {{ item[1] }}{% if not loop.last %}, {% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+<script>
+(function() {
+  var disasterData = JSON.parse(document.getElementById('disaster-data').textContent);
+
+  new Chart(document.getElementById('disasterChart'), {
+    type: 'bar',
+    data: {
+      labels: disasterData.labels,
+      datasets: [{
+        label: 'Cases',
+        data: disasterData.data
+      }]
+    }
+  });
+})();
+</script>
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

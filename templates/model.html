@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AidSync Model Performance</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="hero">
+
+<h1>
+🧠 AidSync AI Performance
+</h1>
+
+<p>
+Machine Learning Evaluation Dashboard
+</p>
+
+</div>
+
+
+
+
+<div class="card dashboard-card">
+
+
+<h2>
+Model Accuracy
+</h2>
+
+
+<h1 class="accuracy">
+
+{{ accuracy }}%
+
+</h1>
+
+
+<p>
+Random Forest Disaster Classification Model
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card" style="margin-top:30px;">
+
+
+<h2>
+📊 Important Decision Factors
+</h2>
+
+
+
+{% for feature, value in features %}
+
+
+<div class="feature-bar">
+
+
+<div class="feature-title">
+
+<span>
+{{ feature }}
+</span>
+
+
+<span>
+{{ value }}%
+</span>
+
+</div>
+
+
+
+
+<div class="bar-container">
+
+
+<div class="bar" data-value="{{ value|int }}"></div>
+
+
+</div>
+
+
+</div>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card" style="margin-top:30px;">
+
+
+<h2>
+About The Model
+</h2>
+
+
+<p>
+
+AidSync uses machine learning to analyze disaster conditions and recommend emergency responses.
+
+</p>
+
+
+<p>
+
+Factors considered:
+Population, injuries, resources, accessibility, weather and infrastructure damage.
+
+</p>
+
+
+</div>
+
+
+
+
+<a href="/" class="back-btn">
+
+⬅ Back To Home
+
+</a>
+
+
+
+</div>
+
+
+
+</body>
+
+</html>

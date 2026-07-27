@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>AidSync Result</title>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+
+
+
+<div class="hero">
+
+
+<h1>
+🤖 AidSync Analysis Result
+</h1>
+
+
+<p>
+AI Generated Emergency Response Plan
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Risk Priority
+</h2>
+
+
+
+<h1 style="font-size:50px;">
+
+{% if priority=="Critical" %}
+
+🔴 {{priority}}
+
+{% elif priority=="High" %}
+
+🟠 {{priority}}
+
+{% elif priority=="Medium" %}
+
+🟡 {{priority}}
+
+{% else %}
+
+🟢 {{priority}}
+
+{% endif %}
+
+
+</h1>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+🤖 AI Confidence
+</h2>
+
+
+<h1>
+
+{{confidence}}%
+
+</h1>
+
+
+
+<div class="bar-container">
+
+
+<div class="bar" data-confidence="{{ confidence }}"></div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+📌 Why AI Made This Decision
+</h2>
+
+
+
+<ul>
+
+
+{% for reason in reasons %}
+
+<li>
+
+{{reason}}
+
+</li>
+
+
+{% endfor %}
+
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+🚑 Recommended Resources
+</h2>
+
+
+<ul>
+
+
+{% for item in resources %}
+
+<li>
+{{item}}
+</li>
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+⚡ Emergency Actions
+</h2>
+
+
+
+<ul>
+
+
+{% for action in actions %}
+
+
+<li>
+
+{{action}}
+
+</li>
+
+
+{% endfor %}
+
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+AI Summary
+</h2>
+
+
+<p>
+
+{{message}}
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<a href="/" class="back-btn">
+
+⬅ Analyze Another Situation
+
+</a>
+
+
+
+<a href="/dashboard" class="back-btn">
+
+📊 Dashboard
+
+</a>
+
+
+
+
+
+
+</div>
+
+
+</body>
+
+
+</html>

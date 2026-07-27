@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AidSync AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>🚨 AidSync AI</h1>
+        <p>AI-Powered Disaster Relief Prioritization System</p>
+        <span>Faster Decisions • Smarter Rescue • Saving Lives</span>
+    </div>
+
+    <div class="card">
+
+        <h2>🌍 Disaster Situation Analysis</h2>
+
+        <p style="text-align:center; margin-bottom:25px;">
+            Enter disaster details below and let AidSync analyse the situation.
+        </p>
+
+        <form action="/predict" method="POST" onsubmit="startAnalysis()">
+
+            <div class="grid">
+
+                <select name="disaster_type" required>
+                    <option value="">Select Disaster Type</option>
+                    <option value="Flood">🌊 Flood</option>
+                    <option value="Earthquake">🌎 Earthquake</option>
+                    <option value="Cyclone">🌀 Cyclone</option>
+                    <option value="Wildfire">🔥 Wildfire</option>
+                    <option value="Landslide">⛰ Landslide</option>
+                </select>
+
+                <input type="number" name="people" placeholder="👥 Total Affected People" required>
+
+                <input type="number" name="children" placeholder="🧒 Number of Children" required>
+
+                <input type="number" name="elderly" placeholder="👴 Number of Elderly" required>
+
+                <input type="number" name="injured" placeholder="🏥 Injured People" required>
+
+                <input type="number" name="missing_people" placeholder="❓ Missing People" required>
+
+                <input type="number" name="houses_damaged" placeholder="🏚 Houses Damaged" required>
+
+                <input type="number" name="food_days" placeholder="🍱 Food Remaining (Days)" required>
+
+                <input type="number" name="water_days" placeholder="💧 Water Remaining (Days)" required>
+
+                <input type="number" name="hospital_distance" placeholder="🏥 Hospital Distance (km)" required>
+
+                <input type="number" name="relief_distance" placeholder="📍 Relief Centre Distance (km)" required>
+
+                <select name="road_access" required>
+                    <option value="">Road Condition</option>
+                    <option value="Open">🟢 Road Open</option>
+                    <option value="Blocked">🔴 Road Blocked</option>
+                </select>
+
+                <select name="power_failure" required>
+                    <option value="0">⚡ Power Available</option>
+                    <option value="1">⚡ Power Failure</option>
+                </select>
+
+                <input type="number"
+                       name="weather_severity"
+                       min="1"
+                       max="5"
+                       placeholder="🌧 Weather Severity (1-5)"
+                       required>
+
+            </div>
+
+            <button type="submit">
+                🤖 Analyze with AidSync AI
+            </button>
+
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="loader"></div>
+
+            <h3>AI is analysing the disaster...</h3>
+
+            <p>
+                📡 Collecting information...<br>
+                🧠 Running ML model...<br>
+                🚑 Preparing response plan...
+            </p>
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-top:30px;">
+
+        <h2>✨ Why AidSync?</h2>
+
+        <div class="grid">
+
+            <div>
+                <h3>🧠 Machine Learning</h3>
+                <p>Predicts disaster priority using AI.</p>
+            </div>
+
+            <div>
+                <h3>🚑 Smart Resource Planning</h3>
+                <p>Recommends emergency resources.</p>
+            </div>
+
+            <div>
+                <h3>📊 Explainable AI</h3>
+                <p>Shows why the AI made its decision.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:35px;">
+
+        <a href="/dashboard" class="back-btn">
+            📊 Dashboard
+        </a>
+
+        <a href="/model" class="back-btn">
+            🧠 Model Performance
+        </a>
+
+        <a href="/about" class="back-btn">
+            ℹ️ About
+        </a>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
